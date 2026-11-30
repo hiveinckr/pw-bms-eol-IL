@@ -5610,28 +5610,21 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					nProcessStep[nStepIndex] = 3000;
 					break;
 
-				case 52000:
-					if (_ModelInfo.bUseRbmsTest)
-					{
-						nProcessStep[nStepIndex] = 52050;
-					}
-					else
-					{
+				case 52000:	
 						_SysInfo._PopupStatus = MAIN_STATUS.READY;
 						_BcdReader.strReadBarcode = "";
 						if (_Config.strLanguage == "ENGLISH")
 						{
-							_SysInfo.strBcdPopupContent = "Please scan the PBMS barcode.";
+							_SysInfo.strBcdPopupContent = "Please scan the Product barcode.";
 						}
 						else
 						{
-							_SysInfo.strBcdPopupContent = "PBMS 바코드를 스캔하여 주세요.";
+							_SysInfo.strBcdPopupContent = "제품 바코드를 스캔하여 주세요.";
 						}
 						_BcdReader.bReadOk = false;
 						ShowBcdPopUpWindow();
 						nProcessStep[nStepIndex] = 52005;
-					}
-					
+				
 					break;
 
 				case 52005:
@@ -5674,11 +5667,11 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					_SysInfo.nTL_Beep = 3;
 					if (_Config.strLanguage == "ENGLISH")
 					{
-						_SysInfo.strBcdPopupContent = "Please scan the correct PBMS barcode.";
+						_SysInfo.strBcdPopupContent = "Please scan the correct Product barcode.";
 					}
 					else
 					{
-						_SysInfo.strBcdPopupContent = "올바른 PBMS 바코드를 스캔하여 주세요.";
+						_SysInfo.strBcdPopupContent = "올바른 제품 바코드를 스캔하여 주세요.";
 					}
 					_BcdReader.bReadOk = false;
 					ShowBcdPopUpWindow();
