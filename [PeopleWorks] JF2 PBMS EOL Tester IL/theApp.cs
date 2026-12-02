@@ -6322,6 +6322,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 						_SysInfo.bTestNG = true;
 						_SysInfo.nMainWorkStep++;
 						nProcessStep[nStepIndex] = 3000;
+						break;
 
 					}
 					
@@ -6335,6 +6336,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 							_SysInfo.dbLoadCellData2 = 0.00;
 							_LoadCell.bReadData = false;
 							nProcessStep[nStepIndex] = 54003;
+							break;
 						}
 						else
 						{
@@ -6342,12 +6344,13 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 							_SysInfo.bTestNG = true;
 							_SysInfo.nMainWorkStep++;
 							nProcessStep[nStepIndex] = 3000;
+							break;
 						}
 					}
 					break;
 
 				case 54003:
-					_SysInfo.strPopupContent = "SD Card installed";
+					_SysInfo.strPopupContent = "Please insert the SD card";
 					_SysInfo._SwStatus = MAIN_STATUS.READY;
 					_SysInfo._PopupStatus = MAIN_STATUS.READY;
 					_SysInfo.nTL_Beep = 1;
@@ -6355,6 +6358,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					if (!GetDIOPort(DI.START_SW1) && !GetDIOPort(DI.START_SW2))
 					{
 						nProcessStep[nStepIndex]++;
+						break;
 					}
 					break;
 
@@ -6363,6 +6367,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					{
 					
 						nProcessStep[nStepIndex] = 54005;
+						break;
 					}
 					else if (_SysInfo._SwStatus == MAIN_STATUS.NG)
 					{
@@ -6370,16 +6375,19 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 						_SysInfo.bTestNG = true;
 						_SysInfo.nMainWorkStep++;
 						nProcessStep[nStepIndex] = 3000;
+						break;
 					}
 					else if (GetDIOPort(DI.START_SW1))
 					{
 						ClosePopUpWindow();
 						nProcessStep[nStepIndex] = 54005;
+						break;
 					}
 					else if (GetDIOPort(DI.START_SW2))
 					{
 						TestResultSet(_SysInfo.nMainWorkStep, "User Stop", "NG");
 						nProcessStep[nStepIndex] = 54006;
+						break;
 					}
 					break;
 
@@ -6387,6 +6395,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					if (!GetDIOPort(DI.START_SW1) && !GetDIOPort(DI.START_SW2))
 					{
 						nProcessStep[nStepIndex] = 54010;
+						break;
 					}
 					break;
 
@@ -6397,6 +6406,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 						_SysInfo.bTestNG = true;
 						_SysInfo.nMainWorkStep++;
 						nProcessStep[nStepIndex] = 3000;
+						break;
 					}
 					break;
 
@@ -6406,6 +6416,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					_LoadCell.bReadData = false;
 					tMainTimer[nStepIndex].Start(10000);
 					nProcessStep[nStepIndex] = 54015;
+
 				break;
 
 				case 54015:
@@ -6415,6 +6426,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 						_SysInfo.bTestNG = true;
 						_SysInfo.nMainWorkStep++;
 						nProcessStep[nStepIndex] = 3000;
+						break;
 
 					}
 
@@ -6425,6 +6437,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 						_SysInfo.dbLoadCellData2 = _SysInfo.dbLoadCellData * 0.00981;
 						AppendDebugMsg($"RoadCell #1 {_SysInfo.dbLoadCellData2}", "ROADCELL");
 						nProcessStep[nStepIndex] = 54020;
+						break;
 					}
 					break;
 
@@ -11970,11 +11983,11 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 						_BcdReader2.strReadBarcode = "";
 						if (_Config.strLanguage == "ENGLISH")
 						{
-							_SysInfo2.strBcdPopupContent = "Please scan the PBMS barcode.";
+							_SysInfo2.strBcdPopupContent = "Please scan the Product barcode.";
 						}
 						else
 						{
-							_SysInfo2.strBcdPopupContent = "PBMS 바코드를 스캔하여 주세요.";
+							_SysInfo2.strBcdPopupContent = "제품 바코드를 스캔하여 주세요.";
 						}
 						_BcdReader2.bReadOk = false;
 						ShowBcdPopUpWindow2();
@@ -12652,7 +12665,6 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					double.TryParse(theApp._ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strSpecMin, out _SysInfo2.dbSpecMin);
 					double.TryParse(theApp._ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strSpecMax, out _SysInfo2.dbSpecMax);
 
-
 					nProcessStep[nStepIndex]++;
 					break;
 
@@ -12670,6 +12682,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 						_SysInfo2.bTestNG = true;
 						_SysInfo2.nMainWorkStep++;
 						nProcessStep[nStepIndex] = 3000;
+						break;
 
 					}
 
@@ -12684,6 +12697,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 							_LoadCell2.bReadData = false;
 
 							nProcessStep[nStepIndex] = 54003;
+							break;
 						}
 						else
 						{
@@ -12691,12 +12705,13 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 							_SysInfo2.bTestNG = true;
 							_SysInfo2.nMainWorkStep++;
 							nProcessStep[nStepIndex] = 3000;
+							break;
 						}
 					}
 					break;
 
 				case 54003:
-					_SysInfo2.strPopupContent = "SD Card installed";
+					_SysInfo2.strPopupContent = "Please insert the SD card.";
 					_SysInfo2._SwStatus = MAIN_STATUS2.READY;
 					_SysInfo2._PopupStatus = MAIN_STATUS2.READY;
 					_SysInfo.nTL_Beep = 1;
@@ -12704,6 +12719,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					if (!GetDIOPort(DI.START_SW3) && !GetDIOPort(DI.START_SW4))
 					{
 						nProcessStep[nStepIndex]++;
+						break;
 					}
 					break;
 
@@ -12712,6 +12728,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					{
 
 						nProcessStep[nStepIndex] = 54005;
+						break;
 					}
 					else if (_SysInfo2._SwStatus == MAIN_STATUS2.NG)
 					{
@@ -12719,16 +12736,19 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 						_SysInfo2.bTestNG = true;
 						_SysInfo2.nMainWorkStep++;
 						nProcessStep[nStepIndex] = 3000;
+						break;
 					}
 					else if (GetDIOPort(DI.START_SW3))
 					{
 						ClosePopUpWindow2();
 						nProcessStep[nStepIndex] = 54005;
+						break;
 					}
 					else if (GetDIOPort(DI.START_SW4))
 					{
 						TestResultSet2(_SysInfo2.nMainWorkStep, "User Stop", "NG");
 						nProcessStep[nStepIndex] = 54006;
+						break;
 					}
 					break;
 
@@ -12736,6 +12756,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					if (!GetDIOPort(DI.START_SW3) && !GetDIOPort(DI.START_SW4))
 					{
 						nProcessStep[nStepIndex] = 54010;
+						break;
 					}
 					break;
 
@@ -12746,6 +12767,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 						_SysInfo2.bTestNG = true;
 						_SysInfo2.nMainWorkStep++;
 						nProcessStep[nStepIndex] = 3000;
+						break;
 					}
 					break;
 
@@ -12763,6 +12785,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 						_SysInfo2.bTestNG = true;
 						_SysInfo2.nMainWorkStep++;
 						nProcessStep[nStepIndex] = 3000;
+						break;
 
 					}
 
@@ -12774,6 +12797,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 						AppendDebugMsg($"RoadCell #2 {_SysInfo2.dbLoadCellData2}", "ROADCELL");
 						_LoadCell2.bReadData = false;
 						nProcessStep[nStepIndex] = 54020;
+						break;
 					}
 					break;
 
