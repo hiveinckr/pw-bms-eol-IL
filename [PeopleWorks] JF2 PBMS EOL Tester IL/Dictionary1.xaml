@@ -81,7 +81,7 @@
             </DataTrigger>
 
             <DataTrigger Binding="{Binding strResult}" Value="PASS">
-                <Setter Property="Background" Value="LightSkyBlue"/>
+                <Setter Property="Background" Value="LightGreen"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>
