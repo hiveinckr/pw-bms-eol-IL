@@ -52,6 +52,10 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 			PsetNameList.Add(new SchName { nSchID = 25, strSchName = "Barcode Save" });
 			PsetNameList.Add(new SchName { nSchID = 26, strSchName = "DMM(Curr.A JF2S)" });
 			PsetNameList.Add(new SchName { nSchID = 27, strSchName = "Load Cell" });
+			PsetNameList.Add(new SchName { nSchID = 28, strSchName = "Dev.V " });
+			PsetNameList.Add(new SchName { nSchID = 29, strSchName = "DMM(I/O(V))" });
+			PsetNameList.Add(new SchName { nSchID = 30, strSchName = "CELL V Col" });
+			PsetNameList.Add(new SchName { nSchID = 31, strSchName = "Col Dev.V" });
 			//PsetNameList.Add(new SchName { nSchID = 26, strSchName = "RBMS Check" });
 			//PsetNameList.Add(new SchName { nSchID = 27, strSchName = "MAC Adress Check" });
 

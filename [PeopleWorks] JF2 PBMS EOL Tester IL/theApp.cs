@@ -254,9 +254,14 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					}
 				}
 
-				for (int i = 0; i < 32; i++)
+				for (int i = 0; i < 56; i++)
 				{
 					SetDIOPort((DO)i, false);
+				}
+
+				for (int i = 0; i < 64; i++)
+				{
+					SetDIOPort(DO.RY_57 + i, false);
 				}
 				Thread.Sleep(100);
 
@@ -1165,6 +1170,11 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					SetDIOPort(DO.RY_01 + 34 - 1, false);
 					SetDIOPort(DO.RY_01 + 35 - 1, false);
 
+					for (int i = 0; i < 32; i++)
+					{
+						SetDIOPort(DO.RY_57 + i, false);
+					}
+
 					App.Current.Dispatcher.InvokeAsync((Action)delegate // <--- HERE         // Log Clear
 					{
 						TestUIClearSet();
@@ -1473,6 +1483,26 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 						{
 							_SysInfo.nEolTestCOunt++;
 							nProcessStep[nStepIndex] = 54000;
+						}
+						else if (_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].nTestItem == 28)
+						{
+							//Dev.V
+							nProcessStep[nStepIndex] = 54100;
+						}
+						else if (_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].nTestItem == 29)
+						{
+							//DMM(I/O(V))
+							nProcessStep[nStepIndex] = 54200;
+						}
+						else if (_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].nTestItem == 30)
+						{
+							//CELL V Col
+							nProcessStep[nStepIndex] = 54300;
+						}
+						else if (_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].nTestItem == 31)
+						{
+							//Col Dev.V
+							nProcessStep[nStepIndex] = 54400;
 						}
 					}
 					else
@@ -2544,6 +2574,8 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					double.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strSpecMin, out _SysInfo.dbSpecMin);
 					double.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strSpecMax, out _SysInfo.dbSpecMax);
 
+					_SysInfo.dbPBMSReadDataBuff[_SysInfo.nBuffIndex] = _SysInfo.dbCalcData;
+
 					if (_SysInfo.dbCalcData > _SysInfo.dbSpecMax || _SysInfo.dbCalcData < _SysInfo.dbSpecMin)
 					{
 						TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F" + _SysInfo.nDispLen.ToString()), "NG");
@@ -2908,10 +2940,15 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					int.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue1, out _SysInfo.nIOIndex);
 					int.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue2, out _SysInfo.nIOState);
 					int.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue3, out _SysInfo.nDelayTime);
-
-
-
-					SetDIOPort(DO.RY_01 + _SysInfo.nIOIndex - 1, _SysInfo.nIOState == 1);
+					
+					if (_SysInfo.nIOIndex < 57)
+					{
+						SetDIOPort(DO.RY_01 + _SysInfo.nIOIndex - 1, _SysInfo.nIOState == 1);
+					}
+					else
+					{
+						SetDIOPort(DO.RY_57 + _SysInfo.nIOIndex - 57, _SysInfo.nIOState == 1);
+					}
 
 
 
@@ -6511,9 +6548,376 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					nProcessStep[nStepIndex] = 3000;
 					break;
 
-				//case 54050:
-				//	if(_)
-				//	break;
+				case 54100:
+					int.TryParse(theApp._ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue1, out _SysInfo.nBuffIndex);
+					double.TryParse(theApp._ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue2, out _SysInfo.dbdigits);
+					int.TryParse(theApp._ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue3, out _SysInfo.nDispLen);
+
+					double.TryParse(theApp._ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strSpecMin, out _SysInfo.dbSpecMin);
+					double.TryParse(theApp._ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strSpecMax, out _SysInfo.dbSpecMax);
+
+					_SysInfo.dbCalcData = 0;
+
+					_SysInfo.dbAbDevVData = Math.Abs(_SysInfo.dbPBMSReadDataBuff[_SysInfo.nBuffIndex] - _SysInfo.dbBSReadDataBuff[_SysInfo.nBuffIndex]);
+
+					_SysInfo.dbCalcData = _SysInfo.dbAbDevVData * 1000;
+
+					if (_SysInfo.nDispLen == 0)
+					{
+						if (_SysInfo.dbCalcData > _SysInfo.dbSpecMax || _SysInfo.dbCalcData < _SysInfo.dbSpecMin)
+						{
+							TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F4"), "NG");
+						}
+						else
+						{
+							TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F4"), "OK");
+						}
+					}
+					else if (_SysInfo.nDispLen == 1)
+					{
+						if (_SysInfo.dbCalcData > _SysInfo.dbSpecMax)
+						{
+							TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F4"), "NG");
+						}
+						else
+						{
+							TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F4"), "OK");
+						}
+					}
+					else if (_SysInfo.nDispLen == 2)
+					{
+						if (_SysInfo.dbCalcData < _SysInfo.dbSpecMin)
+						{
+							TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F4"), "NG");
+						}
+						else
+						{
+							TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F4"), "OK");
+						}
+					}
+					else if (_SysInfo.nDispLen == 3)
+					{
+
+						TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F4"), "OK");
+
+					}
+
+
+					nProcessStep[nStepIndex] = 54110;
+					break;
+
+				case 54110:
+					_SysInfo.nMainWorkStep++;
+					nProcessStep[nStepIndex] = 3000;
+					break;
+
+
+				case 54200:
+					int.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue3, out _SysInfo.nIOIndex);
+					if (_SysInfo.nIOIndex < 57)
+					{
+						SetDIOPort(DO.RY_01 + _SysInfo.nIOIndex - 1, true);
+					}
+					else
+					{
+						SetDIOPort(DO.RY_57 + _SysInfo.nIOIndex - 57, true);
+					}
+					
+					nProcessStep[nStepIndex] = 54210;
+					break;
+
+				case 54210:
+					nProcessStep[nStepIndex]++;
+					break;
+
+				case 54211:
+					if (_Config.bDmmEtcMode)
+					{
+
+						_KeysiteDmmEtc.Send($"*RST", true);
+						nProcessStep[nStepIndex] = 54215;
+					}
+					else
+					{
+						KeysiteDmm.Send($"*RST");
+						nProcessStep[nStepIndex] = 54215;
+					}
+					break;
+
+
+				case 54215:
+					if (_Config.bDmmEtcMode)
+					{
+						_KeysiteDmmEtc.Send("*IDN?", true);
+						nProcessStep[nStepIndex]++;
+					}
+					else
+					{
+						KeysiteDmm.Send("*IDN?");
+						nProcessStep[nStepIndex]++;
+					}
+
+					break;
+
+				case 54216:
+					if (_Config.bDmmEtcMode)
+					{
+						if (_KeysiteDmmEtc.IsReadData())
+						{
+							nProcessStep[nStepIndex] = 54220;
+						}
+					}
+					else
+					{
+						if (KeysiteDmm.IsReadData())
+						{
+							nProcessStep[nStepIndex] = 54220;
+						}
+					}
+
+					break;
+
+				// 전압설정
+				case 54220:
+					int.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue1, out _SysInfo.nDmmCh);
+
+					if (_Config.bDmmEtcMode)
+					{
+						//if (_SysInfo.nDmmCh > 20)
+						//{
+							_KeysiteDmmEtc.Send($"SENSe:FUNCtion \"VOLTage\", (@{_SysInfo.nDmmCh})", true);
+						//}
+						//else
+						//{
+						//	_KeysiteDmmEtc.Send($"SENSe:FUNCtion \"VOLTage\", (@{100 + _SysInfo.nDmmCh})", true);
+						//}
+					}
+					else
+					{
+						
+							KeysiteDmm.Send($"SENSe:FUNCtion \"VOLTage\", (@{_SysInfo.nDmmCh})");
+						
+						//if (_SysInfo.nDmmCh > 20)
+						//{
+						//	KeysiteDmm.Send($"SENSe:FUNCtion \"VOLTage\", (@{200 + _SysInfo.nDmmCh - 20})");
+						//}
+						//else
+						//{
+						//	KeysiteDmm.Send($"SENSe:FUNCtion \"VOLTage\",(@{100 + _SysInfo.nDmmCh})");
+						//}
+					}
+
+
+					nProcessStep[nStepIndex]++;
+					break;
+
+				case 54221:
+					int.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue1, out _SysInfo.nDmmCh);
+
+					if (_Config.bDmmEtcMode)
+					{
+						//if (_SysInfo.nDmmCh > 20)
+						//{
+							_KeysiteDmmEtc.Send($"ROUTe:CLOSe  (@{_SysInfo.nDmmCh})", true);
+						//}
+						//else
+						//{
+						//	_KeysiteDmmEtc.Send($"ROUTe:CLOSe  (@{100 + _SysInfo.nDmmCh})", true);
+						//}
+					}
+					else
+					{
+						//if (_SysInfo.nDmmCh > 20)
+						//{
+							KeysiteDmm.Send($"ROUTe:CLOSe  (@{_SysInfo.nDmmCh})");
+						//}
+						//else
+						//{
+						//	KeysiteDmm.Send($"ROUTe:CLOSe  (@{100 + _SysInfo.nDmmCh})");
+						//}
+					}
+
+					tMainTimer[nStepIndex].Start(100);
+					nProcessStep[nStepIndex]++;
+					break;
+
+				case 54222:
+					if (!tMainTimer[nStepIndex].Verify()) { break; }
+					if (_Config.bDmmEtcMode)
+					{
+						_KeysiteDmmEtc.Send($"READ?", true);
+
+					}
+					else
+					{
+						KeysiteDmm.Send($"READ?");
+					}
+
+					//tMainTimer[nStepIndex].Start(100);
+					nProcessStep[nStepIndex]++;
+					break;
+
+				case 54223:
+					//if (!tMainTimer[nStepIndex].Verify()) { break; }
+					if (_Config.bDmmEtcMode)
+					{
+
+						if (_KeysiteDmmEtc.IsReadData())
+						{
+							nProcessStep[nStepIndex] = 54240;
+						}
+					}
+					else
+					{
+						if (KeysiteDmm.IsReadData())
+						{
+							nProcessStep[nStepIndex] = 54240;
+						}
+					}
+					break;
+
+
+				case 54240:
+					//theApp.AppendLogMsg(KeysiteDmm.GetReadData(), MSG_TYPE.INFO);
+					if (_Config.bDmmEtcMode)
+					{
+						double.TryParse(_KeysiteDmmEtc.strReadMessage, out _SysInfo.dbCommReadData);
+					}
+					else
+					{
+						double.TryParse(KeysiteDmm.GetReadData(), out _SysInfo.dbCommReadData);
+					}
+
+					//AppendLogMsg(_SysInfo.dbCommReadData.ToString(), MSG_TYPE.INFO);
+					int.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue2, out _SysInfo.nBSVBuff);
+					double.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strSpecMin, out _SysInfo.dbSpecMin);
+					double.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strSpecMax, out _SysInfo.dbSpecMax);
+
+					_SysInfo.dbCalcData = _SysInfo.dbCommReadData * 1;
+
+					_SysInfo.dbBSReadDataBuff[_SysInfo.nBSVBuff] = _SysInfo.dbCalcData;
+
+
+
+					// 0은 양쪽다 비교 , 1은 Min만 비교, 2는 Max만 비교
+
+					if (_SysInfo.dbCalcData > _SysInfo.dbSpecMax || _SysInfo.dbCalcData < _SysInfo.dbSpecMin)
+					{
+						TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F4"), "NG");
+					}
+					else
+					{
+						TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F4"), "OK");
+					}
+
+
+
+					//TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCommReadData.ToString("F2"), "OK");
+					nProcessStep[nStepIndex] = 54250;
+					break;
+
+				// Sub Item 통신 종료
+				case 54250:
+					int.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue3, out _SysInfo.nIOIndex);
+					if (_SysInfo.nIOIndex < 57)
+					{
+						SetDIOPort(DO.RY_01 + _SysInfo.nIOIndex - 1, false);
+					}
+					else
+					{
+						SetDIOPort(DO.RY_57 + _SysInfo.nIOIndex - 57, false);
+					}
+					_SysInfo.nMainWorkStep++;
+					tMainTimer[nStepIndex].Start(50);
+					nProcessStep[nStepIndex] = 3000;
+					break;
+
+				case 54300:
+					int.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue1, out _SysInfo.nBuffIndex);
+					double.TryParse(new DataTable().Compute(string.Format($"{_SysInfo.nReadDataBuff[_SysInfo.nBuffIndex]}{_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue2}"), null).ToString(), out _SysInfo.dbCalcData);
+					double.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue3, out _SysInfo.dbCollecter);
+					//double.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strSpecMin, out _SysInfo.dbSpecMin);
+					//double.TryParse(_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strSpecMax, out _SysInfo.dbSpecMax);
+					_SysInfo.dbCalcSumData = _SysInfo.dbCalcData + (_SysInfo.dbCollecter * 0.001);
+
+
+
+					//if (_SysInfo.dbCalcSumData > _SysInfo.dbSpecMax || _SysInfo.dbCalcSumData < _SysInfo.dbSpecMin)
+					//{
+					//	TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcSumData.ToString("F4"), "NG");
+					//}
+					//else
+					//{
+					TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcSumData.ToString("F5"), "OK");
+					//}
+					_SysInfo.nMainWorkStep++;
+					nProcessStep[nStepIndex] = 3000;
+					break;
+
+				case 54400:
+					int.TryParse(theApp._ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue1, out _SysInfo.nBuffIndex);
+					double.TryParse(theApp._ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue2, out _SysInfo.dbdigits);
+					int.TryParse(theApp._ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strValue3, out _SysInfo.nDispLen);
+
+					double.TryParse(theApp._ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strSpecMin, out _SysInfo.dbSpecMin);
+					double.TryParse(theApp._ModelInfo._TestInfo[_SysInfo.nMainWorkStep].strSpecMax, out _SysInfo.dbSpecMax);
+
+					_SysInfo.dbCalcData = 0;
+
+					_SysInfo.dbAbDevVData = _SysInfo.dbCalcSumDataBuff[_SysInfo.nBuffIndex] - _SysInfo.dbBSReadDataBuff[_SysInfo.nBuffIndex];
+
+					_SysInfo.dbCalcData = _SysInfo.dbAbDevVData * 1000;
+
+					if (_SysInfo.nDispLen == 0)
+					{
+						if (_SysInfo.dbCalcData > _SysInfo.dbSpecMax || _SysInfo.dbCalcData < _SysInfo.dbSpecMin)
+						{
+							TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F5"), "NG");
+						}
+						else
+						{
+							TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F5"), "OK");
+						}
+					}
+					else if (_SysInfo.nDispLen == 1)
+					{
+						if (_SysInfo.dbCalcData > _SysInfo.dbSpecMax)
+						{
+							TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F5"), "NG");
+						}
+						else
+						{
+							TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F5"), "OK");
+						}
+					}
+					else if (_SysInfo.nDispLen == 2)
+					{
+						if (_SysInfo.dbCalcData < _SysInfo.dbSpecMin)
+						{
+							TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F5"), "NG");
+						}
+						else
+						{
+							TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F5"), "OK");
+						}
+					}
+					else if (_SysInfo.nDispLen == 3)
+					{
+
+						TestResultSet(_SysInfo.nMainWorkStep, _SysInfo.dbCalcData.ToString("F5"), "OK");
+
+					}
+
+
+					nProcessStep[nStepIndex] = 54410;
+					break;
+
+				case 54410:
+					_SysInfo.nMainWorkStep++;
+					nProcessStep[nStepIndex] = 3000;
+					break;
+
+
 
 
 
@@ -6678,6 +7082,11 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					SetDIOPort(DO.RY_01 + 33 - 1, false);
 					SetDIOPort(DO.RY_01 + 34 - 1, false);
 					SetDIOPort(DO.RY_01 + 35 - 1, false);
+
+					for(int i = 0; i < 32; i++)
+					{
+						SetDIOPort(DO.RY_57 + i, false);
+					}
 
 					_SysInfo.bReadMacBcd = false;
 					_SysInfo.bReadMainBcd = false;
@@ -7513,6 +7922,11 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					SetDIOPort(DO.RY_01 + 55 - 1, false);
 					SetDIOPort(DO.RY_01 + 56 - 1, false);
 
+					for (int i = 32; i < 64; i++)
+					{
+						SetDIOPort(DO.RY_57 + i, false);
+					}
+
 					App.Current.Dispatcher.InvokeAsync((Action)delegate // <--- HERE         // Log Clear
 					{
 						TestUIClearSet2();
@@ -7818,6 +8232,26 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 						{
 							_SysInfo2.nEolTestCOunt++;
 							nProcessStep[nStepIndex] = 54000;
+						}
+						else if (_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].nTestItem == 28)
+						{
+							//Dev.V
+							nProcessStep[nStepIndex] = 54100;
+						}
+						else if (_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].nTestItem == 29)
+						{
+							//DMM(I/O(V))
+							nProcessStep[nStepIndex] = 54200;
+						}
+						else if (_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].nTestItem == 30)
+						{
+							//CELL V Col
+							nProcessStep[nStepIndex] = 54300;
+						}
+						else if (_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].nTestItem == 31)
+						{
+							//Col Dev.V
+							nProcessStep[nStepIndex] = 54400;
 						}
 
 					}
@@ -8896,6 +9330,8 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					double.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strSpecMin, out _SysInfo2.dbSpecMin);
 					double.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strSpecMax, out _SysInfo2.dbSpecMax);
 
+					_SysInfo2.dbPBMSReadDataBuff[_SysInfo2.nBuffIndex] = _SysInfo2.dbCalcData;
+
 					if (_SysInfo2.dbCalcData > _SysInfo2.dbSpecMax || _SysInfo2.dbCalcData < _SysInfo2.dbSpecMin)
 					{
 						TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F" + _SysInfo2.nDispLen.ToString()), "NG");
@@ -9267,7 +9703,15 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					int.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue3, out _SysInfo2.nDelayTime);
 					
 					
-					SetDIOPort(DO.RY_01 + _SysInfo2.nIOIndex - 1, _SysInfo2.nIOState == 1);
+				
+					if (_SysInfo.nIOIndex < 57)
+					{
+						SetDIOPort(DO.RY_01 + _SysInfo2.nIOIndex - 1, _SysInfo2.nIOState == 1);
+					}
+					else
+					{
+						SetDIOPort(DO.RY_57 + _SysInfo2.nIOIndex - 57, _SysInfo2.nIOState == 1);
+					}
 					nProcessStep[nStepIndex] = 33900;
 					break;
 
@@ -12871,7 +13315,370 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					nProcessStep[nStepIndex] = 3000;
 					break;
 
+				case 54100:
+					int.TryParse(theApp._ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue1, out _SysInfo2.nBuffIndex);
+					double.TryParse(theApp._ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue2, out _SysInfo2.dbdigits);
+					int.TryParse(theApp._ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue3, out _SysInfo2.nDispLen);
 
+					double.TryParse(theApp._ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strSpecMin, out _SysInfo2.dbSpecMin);
+					double.TryParse(theApp._ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strSpecMax, out _SysInfo2.dbSpecMax);
+
+					_SysInfo2.dbCalcData = 0;
+
+					_SysInfo2.dbAbDevVData = Math.Abs(_SysInfo2.dbPBMSReadDataBuff[_SysInfo2.nBuffIndex] - _SysInfo2.dbBSReadDataBuff[_SysInfo2.nBuffIndex]);
+
+					_SysInfo2.dbCalcData = _SysInfo2.dbAbDevVData * 1000;
+
+					if (_SysInfo2.nDispLen == 0)
+					{
+						if (_SysInfo2.dbCalcData > _SysInfo2.dbSpecMax || _SysInfo2.dbCalcData < _SysInfo2.dbSpecMin)
+						{
+							TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F4"), "NG");
+						}
+						else
+						{
+							TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F4"), "OK");
+						}
+					}
+					else if (_SysInfo2.nDispLen == 1)
+					{
+						if (_SysInfo2.dbCalcData > _SysInfo2.dbSpecMax)
+						{
+							TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F4"), "NG");
+						}
+						else
+						{
+							TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F4"), "OK");
+						}
+					}
+					else if (_SysInfo2.nDispLen == 2)
+					{
+						if (_SysInfo2.dbCalcData < _SysInfo2.dbSpecMin)
+						{
+							TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F4"), "NG");
+						}
+						else
+						{
+							TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F4"), "OK");
+						}
+					}
+					else if (_SysInfo2.nDispLen == 3)
+					{
+
+						TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F4"), "OK");
+
+					}
+
+
+					nProcessStep[nStepIndex] = 54110;
+					break;
+
+				case 54110:
+					_SysInfo2.nMainWorkStep++;
+					nProcessStep[nStepIndex] = 3000;
+					break;
+
+
+				case 54200:
+					int.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue3, out _SysInfo2.nIOIndex);
+					//SetDIOPort(DO.RY_01 + _SysInfo2.nIOIndex - 1, true);
+					if (_SysInfo.nIOIndex < 57)
+					{
+						SetDIOPort(DO.RY_01 + _SysInfo2.nIOIndex - 1, true); ;
+					}
+					else
+					{
+						SetDIOPort(DO.RY_57 + _SysInfo2.nIOIndex - 57, true); ;
+					}
+					nProcessStep[nStepIndex] = 54210;
+					break;
+
+				case 54210:
+					nProcessStep[nStepIndex] ++;
+					break;
+
+				case 54211:
+					if (_Config.bDmmEtcMode)
+					{
+
+						_KeysiteDmmEtc2.Send($"*RST", true);
+						nProcessStep[nStepIndex] = 54215;
+					}
+					else
+					{
+						KeysiteDmm2.Send($"*RST");
+						nProcessStep[nStepIndex] = 54215;
+					}
+					break;
+
+
+				case 54215:
+					if (_Config.bDmmEtcMode)
+					{
+						_KeysiteDmmEtc2.Send("*IDN?", true);
+						nProcessStep[nStepIndex]++;
+					}
+					else
+					{
+						KeysiteDmm2.Send("*IDN?");
+						nProcessStep[nStepIndex]++;
+					}
+
+					break;
+
+				case 54216:
+					if (_Config.bDmmEtcMode)
+					{
+						if (_KeysiteDmmEtc2.IsReadData())
+						{
+							nProcessStep[nStepIndex] = 54220;
+						}
+					}
+					else
+					{
+						if (KeysiteDmm2.IsReadData())
+						{
+							nProcessStep[nStepIndex] = 54220;
+						}
+					}
+
+					break;
+
+				// 전압설정
+				case 54220:
+					int.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue1, out _SysInfo2.nDmmCh);
+
+					if (_Config.bDmmEtcMode)
+					{
+						//if (_SysInfo2.nDmmCh > 20)
+						//{
+							_KeysiteDmmEtc2.Send($"SENSe:FUNCtion \"VOLTage\", (@{_SysInfo2.nDmmCh})", true);
+						//}
+						//else
+						//{
+						//	_KeysiteDmmEtc2.Send($"SENSe:FUNCtion \"VOLTage\", (@{_SysInfo2.nDmmCh})", true);
+						//}
+					}
+					else
+					{
+						//if (_SysInfo2.nDmmCh > 20)
+						//{
+							KeysiteDmm2.Send($"SENSe:FUNCtion \"VOLTage\", (@{_SysInfo2.nDmmCh})");
+						
+					}
+
+
+					nProcessStep[nStepIndex]++;
+					break;
+
+				case 54221:
+					int.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue1, out _SysInfo2.nDmmCh);
+
+					if (_Config.bDmmEtcMode)
+					{
+						//if (_SysInfo2.nDmmCh > 20)
+						//{
+							_KeysiteDmmEtc2.Send($"ROUTe:CLOSe  (@{_SysInfo2.nDmmCh})", true);
+						//}
+						//else
+						//{
+						//	_KeysiteDmmEtc2.Send($"ROUTe:CLOSe  (@{100 + _SysInfo2.nDmmCh})", true);
+						//}
+					}
+					else
+					{
+						
+						KeysiteDmm2.Send($"ROUTe:CLOSe  (@{_SysInfo2.nDmmCh})");
+						
+						//if (_SysInfo2.nDmmCh > 20)
+						//{
+						//	KeysiteDmm2.Send($"ROUTe:CLOSe  (@{200 + _SysInfo2.nDmmCh - 20})");
+						//}
+						//else
+						//{
+						//	KeysiteDmm2.Send($"ROUTe:CLOSe  (@{100 + _SysInfo2.nDmmCh})");
+						//}
+					}
+
+					tMainTimer[nStepIndex].Start(100);
+					nProcessStep[nStepIndex]++;
+					break;
+
+				case 54222:
+					if (!tMainTimer[nStepIndex].Verify()) { break; }
+					if (_Config.bDmmEtcMode)
+					{
+						_KeysiteDmmEtc2.Send($"READ?", true);
+
+					}
+					else
+					{
+						KeysiteDmm2.Send($"READ?");
+					}
+
+					//tMainTimer[nStepIndex].Start(100);
+					nProcessStep[nStepIndex]++;
+					break;
+
+				case 54223:
+					//if (!tMainTimer[nStepIndex].Verify()) { break; }
+					if (_Config.bDmmEtcMode)
+					{
+
+						if (_KeysiteDmmEtc2.IsReadData())
+						{
+							nProcessStep[nStepIndex] = 54240;
+						}
+					}
+					else
+					{
+						if (KeysiteDmm2.IsReadData())
+						{
+							nProcessStep[nStepIndex] = 54240;
+						}
+					}
+					break;
+
+
+				case 54240:
+					//theApp.AppendLogMsg(KeysiteDmm.GetReadData(), MSG_TYPE.INFO);
+					if (_Config.bDmmEtcMode)
+					{
+						double.TryParse(_KeysiteDmmEtc2.strReadMessage, out _SysInfo2.dbCommReadData);
+					}
+					else
+					{
+						double.TryParse(KeysiteDmm2.GetReadData(), out _SysInfo2.dbCommReadData);
+					}
+
+					//AppendLogMsg(_SysInfo2.dbCommReadData.ToString(), MSG_TYPE.INFO);
+					int.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue2, out _SysInfo2.nBSVBuff);
+					double.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strSpecMin, out _SysInfo2.dbSpecMin);
+					double.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strSpecMax, out _SysInfo2.dbSpecMax);
+
+					_SysInfo2.dbCalcData = _SysInfo2.dbCommReadData * 1;
+
+					_SysInfo2.dbBSReadDataBuff[_SysInfo2.nBSVBuff] = _SysInfo2.dbCalcData;
+
+
+
+					// 0은 양쪽다 비교 , 1은 Min만 비교, 2는 Max만 비교
+
+					if (_SysInfo2.dbCalcData > _SysInfo2.dbSpecMax || _SysInfo2.dbCalcData < _SysInfo2.dbSpecMin)
+					{
+						TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F4"), "NG");
+					}
+					else
+					{
+						TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F4"), "OK");
+					}
+
+
+
+					//TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCommReadData.ToString("F2"), "OK");
+					nProcessStep[nStepIndex] = 54250;
+					break;
+
+				// Sub Item 통신 종료
+				case 54250:
+					int.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue3, out _SysInfo2.nIOIndex);
+					//SetDIOPort(DO.RY_01 + _SysInfo2.nIOIndex - 1, false);
+					if (_SysInfo.nIOIndex < 57)
+					{
+						SetDIOPort(DO.RY_01 + _SysInfo2.nIOIndex - 1, false); ;
+					}
+					else
+					{
+						SetDIOPort(DO.RY_57 + _SysInfo2.nIOIndex - 57, false); ;
+					}
+					_SysInfo2.nMainWorkStep++;
+					tMainTimer[nStepIndex].Start(50);
+					nProcessStep[nStepIndex] = 3000;
+					break;
+
+				case 54300:
+					int.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue1, out _SysInfo2.nBuffIndex);
+					double.TryParse(new DataTable().Compute(string.Format($"{_SysInfo2.nReadDataBuff[_SysInfo2.nBuffIndex]}{_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue2}"), null).ToString(), out _SysInfo2.dbCalcData);
+					double.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue3, out _SysInfo2.dbCollecter);
+					//double.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strSpecMin, out _SysInfo2.dbSpecMin);
+					//double.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strSpecMax, out _SysInfo2.dbSpecMax);
+					_SysInfo2.dbCalcSumData = _SysInfo2.dbCalcData + (_SysInfo2.dbCollecter * 0.001);
+
+
+					//if (_SysInfo2.dbCalcSumData > _SysInfo2.dbSpecMax || _SysInfo2.dbCalcSumData < _SysInfo2.dbSpecMin)
+					//{
+					//	TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcSumData.ToString("F4"), "NG");
+					//}
+					//else
+					//{
+					TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcSumData.ToString("F5"), "OK");
+					//}
+					_SysInfo2.nMainWorkStep++;
+					nProcessStep[nStepIndex] = 3000;
+					break;
+
+				case 54400:
+					int.TryParse(theApp._ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue1, out _SysInfo2.nBuffIndex);
+					double.TryParse(theApp._ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue2, out _SysInfo2.dbdigits);
+					int.TryParse(theApp._ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue3, out _SysInfo2.nDispLen);
+
+					double.TryParse(theApp._ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strSpecMin, out _SysInfo2.dbSpecMin);
+					double.TryParse(theApp._ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strSpecMax, out _SysInfo2.dbSpecMax);
+
+					_SysInfo2.dbCalcData = 0;
+
+					_SysInfo2.dbAbDevVData = _SysInfo2.dbCalcSumDataBuff[_SysInfo2.nBuffIndex] - _SysInfo2.dbBSReadDataBuff[_SysInfo2.nBuffIndex];
+
+					_SysInfo2.dbCalcData = _SysInfo2.dbAbDevVData * 1000;
+
+					if (_SysInfo2.nDispLen == 0)
+					{
+						if (_SysInfo2.dbCalcData > _SysInfo2.dbSpecMax || _SysInfo2.dbCalcData < _SysInfo2.dbSpecMin)
+						{
+							TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F5"), "NG");
+						}
+						else
+						{
+							TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F5"), "OK");
+						}
+					}
+					else if (_SysInfo2.nDispLen == 1)
+					{
+						if (_SysInfo2.dbCalcData > _SysInfo2.dbSpecMax)
+						{
+							TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F5"), "NG");
+						}
+						else
+						{
+							TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F5"), "OK");
+						}
+					}
+					else if (_SysInfo2.nDispLen == 2)
+					{
+						if (_SysInfo2.dbCalcData < _SysInfo2.dbSpecMin)
+						{
+							TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F5"), "NG");
+						}
+						else
+						{
+							TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F5"), "OK");
+						}
+					}
+					else if (_SysInfo2.nDispLen == 3)
+					{
+
+						TestResultSet2(_SysInfo2.nMainWorkStep, _SysInfo2.dbCalcData.ToString("F5"), "OK");
+
+					}
+
+
+					nProcessStep[nStepIndex] = 54410;
+					break;
+
+				case 54410:
+					_SysInfo2.nMainWorkStep++;
+					nProcessStep[nStepIndex] = 3000;
+					break;
 
 
 
@@ -13041,6 +13848,12 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					SetDIOPort(DO.RY_01 + 54 - 1, false);
 					SetDIOPort(DO.RY_01 + 55 - 1, false);
 					SetDIOPort(DO.RY_01 + 56 - 1, false);
+
+					for (int i = 32; i < 64; i++)
+					{
+						SetDIOPort(DO.RY_57 + i, false);
+					}
+
 					_SysInfo2.bReadMacBcd = false;
 					_SysInfo2.bReadMainBcd = false;
 					_SysInfo2.nVoltCount = 0;

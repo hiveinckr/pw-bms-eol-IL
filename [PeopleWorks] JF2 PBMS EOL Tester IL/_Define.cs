@@ -57,6 +57,11 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 				IONaming(DO.RY_01 + i, "[메인공통]", $"Relay 채널 #{i + 1}");
 			}
 
+			for (int i = 0; i < 64; i++)
+			{
+				IONaming(DO.RY_57 + i, "[메인공통]", $"Relay 채널 #{i + 57}");
+			}
+
 			IONaming(DO.SW_LAMP1, "[ST #1]", "작업시작 SW1");
 			IONaming(DO.SW_LAMP2, "[ST #1]", "작업시작 SW2");
 			IONaming(DO.SW_LAMP3, "[ST #2]", "작업시작 SW1");
@@ -118,6 +123,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 		//MBMS_WAKE = 0x12,
 
 		RY_01 = 0x00,
+		RY_57 = 0x40,
 
 		SW_LAMP1 = 0x38,
 		SW_LAMP2 = 0x39,
@@ -837,6 +843,18 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 		public static double dbLoadCellMaxData;
 		public static double dbdigits;
 
+
+		public static double[] dbBSReadDataBuff = new double[150];
+		public static double[] dbPBMSReadDataBuff = new double[150];
+		public static double[] dbCalcSumDataBuff = new double[150];
+
+		public static double dbCalcSumData = 0.0;
+		public static int nBSVBuff;
+		public static double dbDevVData = 0.0;
+		public static double dbAbDevVData = 0.0;
+
+		public static double dbCollecter = 0;
+
 	}
 
 	public static class _SysInfo2
@@ -1047,6 +1065,19 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 		public static double dbLoadCellData2;
 		public static double dbLoadCellMaxData;
 		public static double dbdigits;
+
+
+		public static double[] dbBSReadDataBuff = new double[150];
+		public static double[] dbPBMSReadDataBuff = new double[150];
+		public static double[] dbCalcSumDataBuff = new double[150];
+
+
+		public static double dbCalcSumData = 0.0;
+		public static int nBSVBuff;
+		public static double dbDevVData = 0.0;
+		public static double dbAbDevVData = 0.0;
+
+		public static double dbCollecter = 0;
 
 
 		public static CyclonFileName_RESULT2 _FileNameResult = new CyclonFileName_RESULT2();

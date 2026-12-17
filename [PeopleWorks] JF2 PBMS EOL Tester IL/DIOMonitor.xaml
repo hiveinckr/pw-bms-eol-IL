@@ -89,6 +89,9 @@
             <TabItem Header="Y040 ~ 05F" FontSize="15">
                 <Grid Background="White"/>
             </TabItem>
+            <TabItem Header="Y060 ~ 07F" FontSize="15">
+                <Grid Background="White"/>
+            </TabItem>
         </TabControl>
 
 
