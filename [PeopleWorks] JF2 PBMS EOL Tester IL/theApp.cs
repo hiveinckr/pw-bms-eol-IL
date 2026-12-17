@@ -1487,21 +1487,25 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 						else if (_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].nTestItem == 28)
 						{
 							//Dev.V
+							_SysInfo.nEolTestCOunt++;
 							nProcessStep[nStepIndex] = 54100;
 						}
 						else if (_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].nTestItem == 29)
 						{
 							//DMM(I/O(V))
+							_SysInfo.nEolTestCOunt++;
 							nProcessStep[nStepIndex] = 54200;
 						}
 						else if (_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].nTestItem == 30)
 						{
 							//CELL V Col
+							_SysInfo.nEolTestCOunt++;
 							nProcessStep[nStepIndex] = 54300;
 						}
 						else if (_ModelInfo._TestInfo[_SysInfo.nMainWorkStep].nTestItem == 31)
 						{
 							//Col Dev.V
+							_SysInfo.nEolTestCOunt++;
 							nProcessStep[nStepIndex] = 54400;
 						}
 					}
@@ -8236,21 +8240,25 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 						else if (_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].nTestItem == 28)
 						{
 							//Dev.V
+							_SysInfo2.nEolTestCOunt++;
 							nProcessStep[nStepIndex] = 54100;
 						}
 						else if (_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].nTestItem == 29)
 						{
 							//DMM(I/O(V))
+							_SysInfo2.nEolTestCOunt++;
 							nProcessStep[nStepIndex] = 54200;
 						}
 						else if (_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].nTestItem == 30)
 						{
 							//CELL V Col
+							_SysInfo2.nEolTestCOunt++;
 							nProcessStep[nStepIndex] = 54300;
 						}
 						else if (_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].nTestItem == 31)
 						{
 							//Col Dev.V
+							_SysInfo2.nEolTestCOunt++;
 							nProcessStep[nStepIndex] = 54400;
 						}
 
@@ -9704,7 +9712,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					
 					
 				
-					if (_SysInfo.nIOIndex < 57)
+					if (_SysInfo2.nIOIndex < 57)
 					{
 						SetDIOPort(DO.RY_01 + _SysInfo2.nIOIndex - 1, _SysInfo2.nIOState == 1);
 					}
@@ -13382,7 +13390,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 				case 54200:
 					int.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue3, out _SysInfo2.nIOIndex);
 					//SetDIOPort(DO.RY_01 + _SysInfo2.nIOIndex - 1, true);
-					if (_SysInfo.nIOIndex < 57)
+					if (_SysInfo2.nIOIndex < 57)
 					{
 						SetDIOPort(DO.RY_01 + _SysInfo2.nIOIndex - 1, true); ;
 					}
@@ -13583,7 +13591,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 				case 54250:
 					int.TryParse(_ModelInfo2._TestInfo[_SysInfo2.nMainWorkStep].strValue3, out _SysInfo2.nIOIndex);
 					//SetDIOPort(DO.RY_01 + _SysInfo2.nIOIndex - 1, false);
-					if (_SysInfo.nIOIndex < 57)
+					if (_SysInfo2.nIOIndex < 57)
 					{
 						SetDIOPort(DO.RY_01 + _SysInfo2.nIOIndex - 1, false); ;
 					}
