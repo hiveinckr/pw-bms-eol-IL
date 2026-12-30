@@ -12,6 +12,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 
 namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 {
@@ -20,31 +21,48 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 	/// </summary>
 	public partial class UserStartMassage2 : Window
 	{
+		DispatcherTimer _timer = new DispatcherTimer();
 		public UserStartMassage2()
 		{
 			InitializeComponent();
-			//var screens = Screen.AllScreens;
 			
-			//if (screens.Length > 1)
-			//{
-			//	var secondaryScreen = screens.FirstOrDefault(s => !s.Primary) ?? screens[2];
-			//	var workingArea = secondaryScreen.WorkingArea;
+			_timer.Interval = new TimeSpan(0, 0, 0, 0, 20);
+			_timer.Tick += _timer_Tick;
+			_timer.Start();
+		}
 
-			//	var window = new UserStartMassage2();
-			//	window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-			//	window.Left = workingArea.Left;
-			//	window.Top = workingArea.Top;
-			//	window.Width = workingArea.Width;
-			//	window.Height = workingArea.Height;
-			//	window.WindowState = WindowState.Maximized;
-			//	window.Show();
-			//}
-			//else
-			//{
-			//	// 보조 모니터가 없는 경우 기본 모니터에 열기
-			//	var window = new PopUp2();
-			//	window.Show();
-			//}
+
+		private void _timer_Tick(object sender, EventArgs e)
+		{
+			//DispMainLabel();
+
+
+			if (_Config.strLanguage == "ENGLISH")
+			{
+				if (theApp._ModelInfo2.bUseJF2SRBMS)
+				{
+					lbMainStatus.Content = "Station #2 Please start the test by pressing two buttons.";
+				}
+				else
+				{
+					lbMainStatus.Content = "First, place the product onto the jig and \r\nStation #2 Please start the test by pressing two buttons.";
+				}
+
+
+			}
+			else
+			{
+				if (theApp._ModelInfo2.bUseJF2SRBMS)
+				{
+					lbMainStatus.Content = "Station #2 Please start the test by pressing two buttons.";
+				}
+				else
+				{
+					lbMainStatus.Content = "First, place the product onto the jig and \r\nStation #2 Please start the test by pressing two buttons.";
+				}
+			}
+
+
 		}
 
 		private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)

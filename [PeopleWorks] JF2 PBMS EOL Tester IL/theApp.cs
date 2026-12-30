@@ -691,6 +691,8 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 													_SysInfo.strDispBarcode = _SysInfo.strReadBarcode;
 													_SysInfo.bReadMainBcd = true;
 												
+
+
 													if (!_SysInfo.bReadMacBcd) { _SysInfo.strDispMac = ""; }
 													nProcessStep[nStepIndex] = 1000;
 
@@ -726,6 +728,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 														_SysInfo.nWriteSerialNum = nReadSerialNum;
 														_SysInfo.strDispBarcode = _SysInfo.strReadBarcode;
 														_SysInfo.bReadMainBcd = true;
+														DeleteBarcodeFile(_SysInfo.strReadBarcode);
 														HidePbmsStartMessege();
 													
 														if (!_SysInfo.bReadMacBcd) { _SysInfo.strDispMac = ""; }
@@ -785,6 +788,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 															_SysInfo.nWriteSerialNum = nReadSerialNum;
 															_SysInfo.strDispBarcode = _SysInfo.strReadBarcode;
 															_SysInfo.bReadMainBcd = true;
+															DeleteBarcodeFile(_SysInfo.strReadBarcode);
 															HidePbmsStartMessege();
 															
 															if (!_SysInfo.bReadMacBcd) { _SysInfo.strDispMac = ""; }
@@ -7469,6 +7473,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 														_SysInfo2.nWriteSerialNum = nReadSerialNum;
 														_SysInfo2.strDispBarcode = _SysInfo2.strReadBarcode;
 														_SysInfo2.bReadMainBcd = true;
+														DeleteBarcodeFile2(_SysInfo2.strReadBarcode);
 														HidePbmsStartMessege2();
 												
 														if (!_SysInfo2.bReadMacBcd) { _SysInfo2.strDispMac = ""; }
@@ -7529,6 +7534,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 															_SysInfo2.nWriteSerialNum = nReadSerialNum;
 															_SysInfo2.strDispBarcode = _SysInfo2.strReadBarcode;
 															_SysInfo2.bReadMainBcd = true;
+															DeleteBarcodeFile2(_SysInfo2.strReadBarcode);
 															HidePbmsStartMessege2();
 															
 															if (!_SysInfo2.bReadMacBcd) { _SysInfo2.strDispMac = ""; }
@@ -20040,6 +20046,80 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 
 			}
 			catch (Exception _e) { AppendDebugMsg(_e.Message, "System"); }
+		}
+
+		public static void DeleteBarcodeFile(string strBarcode)
+		{
+			string[] strFolderPaths = new string[]
+			{
+				@"\\10.10.10.27\PBMSTest\",
+				@"\\10.10.10.28\PBMSTest\",
+				@"\\10.10.10.57\PBMSTest\",
+				@"\\10.10.10.58\PBMSTest\",
+				@"\\10.10.10.59\PBMSTest\"
+			};
+
+			if (string.IsNullOrWhiteSpace(strBarcode))
+				return;
+
+			strBarcode = strBarcode.Trim().Replace(':', '_');
+
+			if (strBarcode.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+				return;
+
+			foreach (string strFolderPath in strFolderPaths)
+			{
+				try
+				{
+					string strFilePath = Path.Combine(
+						strFolderPath, strBarcode + ".txt");
+
+					File.Delete(strFilePath);
+				}
+				catch (Exception ex)
+				{
+					AppendLogMsg("Barcode File Delete Error : "
+								 + strFolderPath + " / " + ex.Message,
+								 MSG_TYPE.ERROR);
+				}
+			}
+		}
+
+		public static void DeleteBarcodeFile2(string strBarcode)
+		{
+			string[] strFolderPaths = new string[]
+	{
+				@"\\10.10.10.27\PBMSTest\",
+				@"\\10.10.10.28\PBMSTest\",
+				@"\\10.10.10.57\PBMSTest\",
+				@"\\10.10.10.58\PBMSTest\",
+				@"\\10.10.10.59\PBMSTest\"
+	};
+
+			if (string.IsNullOrWhiteSpace(strBarcode))
+				return;
+
+			strBarcode = strBarcode.Trim().Replace(':', '_');
+
+			if (strBarcode.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+				return;
+
+			foreach (string strFolderPath in strFolderPaths)
+			{
+				try
+				{
+					string strFilePath = Path.Combine(
+						strFolderPath, strBarcode + ".txt");
+
+					File.Delete(strFilePath);
+				}
+				catch (Exception ex)
+				{
+					AppendLogMsg("Barcode File Delete Error : "
+								 + strFolderPath + " / " + ex.Message,
+								 MSG_TYPE.ERROR);
+				}
+			}
 		}
 
 

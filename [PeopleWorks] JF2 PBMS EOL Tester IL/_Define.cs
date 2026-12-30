@@ -160,6 +160,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 		public bool bUseQRCode = false;
 		public bool bUseRbmsTest = false;
 		public bool bUseAutoBCSScan = false;
+		public bool bUseJF2SRBMS = false;
 
 
 		public string strMasterOkSampleBarcode = "";
@@ -232,6 +233,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 		public int nBCDtextOffsetY;
 		public int nBCDPrintCount;
 		public bool bUseLoadCellTestMode = false;
+		public bool bUseJF2SRBMS = false;
 
 
 	}
