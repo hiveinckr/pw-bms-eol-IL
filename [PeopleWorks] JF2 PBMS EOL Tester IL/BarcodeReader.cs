@@ -37,37 +37,69 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 			if (!_Port.IsOpen) { return; }
 
 			{
+
 				try
 				{
-					while (_Port.BytesToRead > 0)
+					if (_Port.BytesToRead > 0)
 					{
 						if (Len > 1000) { ClearReadBuffer(); }
 
 						_Port.Read(rcvBuff, Len++, 1);
-
-						if (rcvBuff[Math.Max((Len - 1), 0)] == 0x0D)
+						if (Len == 1 && rcvBuff[0] == 0x0D || Len == 1 && rcvBuff[0] == 0x0A)
+						{
+							ClearReadBuffer();
+						}
+						else if (rcvBuff[Math.Max((Len - 1), 0)] == 0x0D)
 						{
 							strReadBarcode = Encoding.Default.GetString(rcvBuff, 0, Len - 1);
-							//theApp.AppendDebugMsg(strReadBarcode, "Scanner #" + nIndex.ToString());
-
-							if(nStation == 1)
+							if (nStation == 1)
 							{
 								theApp.AppendLogMsg(strReadBarcode, MSG_TYPE.LOG);
 							}
-							else if(nStation == 2)
+							else if (nStation == 2)
 							{
 								theApp.AppendLogMsg2(strReadBarcode, MSG_TYPE.LOG);
 							}
-							
-
-							//_SysInfo.strReadBarcode = strReadBarcode;
 							bReadOk = true;
+
 							ClearReadBuffer();
+
 							_Port.ReadExisting();
 						}
 
 					}
 				}
+				//try
+				//{
+				//	while (_Port.BytesToRead > 0)
+				//	{
+				//		if (Len > 1000) { ClearReadBuffer(); }
+
+				//		_Port.Read(rcvBuff, Len++, 1);
+
+				//		if (rcvBuff[Math.Max((Len - 1), 0)] == 0x0D)
+				//		{
+				//			strReadBarcode = Encoding.Default.GetString(rcvBuff, 0, Len - 1);
+				//			//theApp.AppendDebugMsg(strReadBarcode, "Scanner #" + nIndex.ToString());
+
+				//			if(nStation == 1)
+				//			{
+				//				theApp.AppendLogMsg(strReadBarcode, MSG_TYPE.LOG);
+				//			}
+				//			else if(nStation == 2)
+				//			{
+				//				theApp.AppendLogMsg2(strReadBarcode, MSG_TYPE.LOG);
+				//			}
+							
+
+				//			//_SysInfo.strReadBarcode = strReadBarcode;
+				//			bReadOk = true;
+				//			ClearReadBuffer();
+				//			_Port.ReadExisting();
+				//		}
+
+				//	}
+				//}
 				catch
 				{
 					ClearReadBuffer();

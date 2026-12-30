@@ -458,8 +458,9 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 							_BcdReader.bReadOk = false;
 							
 
-						
+
 							_SysInfo.strReadBarcode = _BcdReader.strReadBarcode;
+
 
 							try
 							{
@@ -7110,6 +7111,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					_SysInfo.nEolTestCOunt = 0;
 					_SysInfo.strDispBarcode = "";
 					_SysInfo.strDispMac = "";
+					_BcdReader.strReadBarcode = "";
 					_SysInfo.nWriteSerialNum = 0;
 					ShowResultMessege();
 					nProcessStep[nStepIndex] = 100000;
@@ -13883,6 +13885,7 @@ namespace _PeopleWorks__JF2_PBMS_EOL_Tester_IL
 					_SysInfo2.nEolTestCOunt = 0;
 					_SysInfo2.strDispBarcode = "";
 					_SysInfo2.strDispMac = "";
+					_BcdReader2.strReadBarcode = "";
 					_SysInfo2.nWriteSerialNum = 0;
 					ShowResultMessege2();
 					nProcessStep[nStepIndex] = 100000;
